@@ -375,6 +375,10 @@ namespace PipStudio
         // PiPs whose app moved them on its own (no mouse drag, not PiP Studio). The app is managing that window itself,
         // e.g. Discord's overlays, so PiP Studio stops snapping it instead of fighting the app over the position.
         static readonly HashSet<IntPtr> appControlled = new HashSet<IntPtr>();
+        // when each app moved its PiP by itself lately: it takes a few moves in a short time to count as the app managing it
+        // (one move, or a resize to fit the video, like Firefox and Zen do, doesn't)
+        static readonly Dictionary<IntPtr, List<DateTime>> appMoves = new Dictionary<IntPtr, List<DateTime>>();
+        const int AppMovesToCount = 3, AppMovesWithinSeconds = 15;
 
         public static void StartWatching()
         {
@@ -450,7 +454,7 @@ namespace PipStudio
             bool mouseDown = (Native.GetAsyncKeyState(0x01) & 0x8000) != 0;
             var now = FindAll();
             foreach (var gone in new List<IntPtr>(lastRect.Keys)) if (!now.Contains(gone) && Native.IsWindow(gone) && Native.IsIconic(gone)) wentIconic.Add(gone);
-            foreach (var gone in new List<IntPtr>(lastRect.Keys)) if (!now.Contains(gone)) { lastRect.Remove(gone); moved.Remove(gone); appControlled.Remove(gone); freeAspect.Remove(gone); trimToken.Remove(gone); nextBarCheck.Remove(gone); seenBars.Remove(gone); minWidth.Remove(gone); trimChoice.Remove(gone); aspectChoice.Remove(gone); snapChoice.Remove(gone); theaterRestore.Remove(gone); }
+            foreach (var gone in new List<IntPtr>(lastRect.Keys)) if (!now.Contains(gone)) { lastRect.Remove(gone); moved.Remove(gone); appControlled.Remove(gone); appMoves.Remove(gone); freeAspect.Remove(gone); trimToken.Remove(gone); nextBarCheck.Remove(gone); seenBars.Remove(gone); minWidth.Remove(gone); trimChoice.Remove(gone); aspectChoice.Remove(gone); snapChoice.Remove(gone); theaterRestore.Remove(gone); }
             foreach (var h in now)
             {
                 if (theaterRestore.ContainsKey(h)) continue;              // theater: leave it centered
@@ -474,14 +478,28 @@ namespace PipStudio
                     if (moved.Contains(h) && !mouseDown)
                     {
                         moved.Remove(h);
-                        if (!appControlled.Contains(h) && SnapsHere(h)) Settle(h, true);   // you let go: the nearest spot, making room
+                        if (SnapsHere(h))
+                        {
+                            // you dragged it and let go: it snaps, even if its app had moved it before (you're the one moving it now)
+                            appControlled.Remove(h); appMoves.Remove(h);
+                            Settle(h, true);                              // the nearest spot, making room
+                        }
                     }
                     else if (!mouseDown && !moved.Contains(h)) RecheckBars(h);   // sitting still: has the stream changed shape?
                     continue;
                 }
                 lastRect[h] = r;
                 if (mouseDown) moved.Add(h);                              // you're dragging or resizing it
-                else if (!moved.Contains(h)) appControlled.Add(h);        // the app moved it by itself: leave it alone from now on
+                else if (!moved.Contains(h) && r.Size == prev.Size)
+                {
+                    // the app moved it by itself (not just resized it to fit its video): a few times in a short while and it's
+                    // the app managing that window (Discord's overlays), so PiP Studio leaves it alone instead of fighting it
+                    List<DateTime> times;
+                    if (!appMoves.TryGetValue(h, out times)) appMoves[h] = times = new List<DateTime>();
+                    times.Add(DateTime.Now);
+                    times.RemoveAll(t => (DateTime.Now - t).TotalSeconds > AppMovesWithinSeconds);
+                    if (times.Count >= AppMovesToCount) appControlled.Add(h);
+                }
             }
             DragPreview(mouseDown);
         }
@@ -568,7 +586,7 @@ namespace PipStudio
         static void DragPreview(bool mouseDown)
         {
             IntPtr h = IntPtr.Zero;
-            if (mouseDown) foreach (var x in moved) if (Native.IsWindow(x) && !appControlled.Contains(x) && SnapsHere(x)) { h = x; break; }
+            if (mouseDown) foreach (var x in moved) if (Native.IsWindow(x) && SnapsHere(x)) { h = x; break; }   // letting go snaps it, so show where
             var spots = new List<Rectangle>();
             if (h != IntPtr.Zero)
             {
