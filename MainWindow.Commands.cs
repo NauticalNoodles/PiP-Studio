@@ -127,7 +127,7 @@ namespace PipStudio
             {
                 // another app's PiP: what PiP Studio can do with it
                 Func<IntPtr> x = SelectedExternal;
-                cmdBar.Children.Add(Cmd("\uE8B0", "Next corner", () => { ExternalPip.Handle("corner", x()); runSig = ""; RefreshRunning(); }, true));
+                cmdBar.Children.Add(Cmd("\uE8AB", "Next corner", () => { ExternalPip.Handle("corner", x()); runSig = ""; RefreshRunning(); }, true));
                 cmdBar.Children.Add(Cmd("\uE740", "Bigger", () => { ExternalPip.Handle("grow", x()); runSig = ""; RefreshRunning(); }, true));
                 cmdBar.Children.Add(Cmd("\uE73F", "Smaller", () => { ExternalPip.Handle("shrink", x()); runSig = ""; RefreshRunning(); }, true));
                 cmdBar.Children.Add(Cmd("\uE767", "Mute", () => ExternalPip.Handle("mute", x()), true));

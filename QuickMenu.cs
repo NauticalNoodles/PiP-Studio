@@ -228,7 +228,7 @@ namespace PipStudio
             var row = new WrapPanel { Margin = new Thickness(-2, 6, 0, 2) };
             row.Children.Add(IconButton("\uE738", "Smaller", () => p.StepSize(-1), id + ":shrink"));
             row.Children.Add(IconButton("\uE710", "Bigger", () => p.StepSize(1), id + ":grow"));
-            row.Children.Add(IconButton("\uE8B0", "Next corner", () => p.CycleCorner(), id + ":corner"));
+            row.Children.Add(IconButton("\uE8AB", "Next corner", () => p.CycleCorner(), id + ":corner"));
             row.Children.Add(IconButton("\uE740", "Theater mode", () => p.ToggleTheater(), id + ":theater"));
             if (p.St.Kind == SourceKind.Window) row.Children.Add(IconButton("\uE74F", "Mute", () => p.ToggleMute(), id + ":mute"));
             row.Children.Add(IconButton("\uE711", "Close the PiP", () => { p.CloseAnimated(); }, id + ":close"));
@@ -252,7 +252,7 @@ namespace PipStudio
             var row = new WrapPanel { Margin = new Thickness(-2, 6, 0, 2) };
             row.Children.Add(IconButton("\uE738", "Smaller", () => ExternalPip.Handle("shrink", h), id + ":shrink"));
             row.Children.Add(IconButton("\uE710", "Bigger", () => ExternalPip.Handle("grow", h), id + ":grow"));
-            row.Children.Add(IconButton("\uE8B0", "Next corner", () => ExternalPip.Handle("corner", h), id + ":corner"));
+            row.Children.Add(IconButton("\uE8AB", "Next corner", () => ExternalPip.Handle("corner", h), id + ":corner"));
             row.Children.Add(IconButton("\uE740", "Theater mode", () => ExternalPip.Handle("theater", h), id + ":theater"));
             row.Children.Add(IconButton("\uE74F", "Mute", () => ExternalPip.Handle("mute", h), id + ":mute"));
             row.Children.Add(IconButton("\uE711", "Close the PiP", () => ExternalPip.Handle("close", h), id + ":close"));
