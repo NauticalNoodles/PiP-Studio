@@ -2,8 +2,8 @@
 
 ## 1.0.7
 
-- Fixed: other apps' PiPs that resize themselves to fit the video (Zen's, Firefox's) stopped snapping; and dropping one you dragged always snaps it now
-- The "PiP Studio is still running" notification when you close the window is off by default (Settings > General to turn it back on)
+- Fixed: other apps' picture-in-picture windows could stop snapping
+- The "PiP Studio is still running" notification is off by default (Settings > General to turn it back on)
 
 ## 1.0.6
 
