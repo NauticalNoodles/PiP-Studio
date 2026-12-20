@@ -779,6 +779,14 @@ namespace PipStudio
                 { "Rate it", "قيّمه" },
                 { "Tell me it's still running", "أخبرني أنه ما زال يعمل" },
                 { "A notification when you close this window and PiP Studio keeps running in the tray", "إشعار عند إغلاق هذه النافذة واستمرار PiP Studio في العمل في الدرج" },
+                { "Quick menu", "القائمة السريعة" },
+                { "Menu", "القائمة" },
+                { "PiPs", "نوافذ PiP" },
+                { "Quick actions", "إجراءات سريعة" },
+                { "Quick settings", "إعدادات سريعة" },
+                { "New PiP", "PiP جديدة" },
+                { "Auto PiP", "PiP تلقائية" },
+                { "No PiPs are open.", "لا توجد نوافذ PiP مفتوحة." },
             };
         }
 
@@ -1537,6 +1545,14 @@ namespace PipStudio
                 { "Rate it", "去评分" },
                 { "Tell me it's still running", "提醒我它仍在运行" },
                 { "A notification when you close this window and PiP Studio keeps running in the tray", "关闭此窗口且 PiP Studio 继续在托盘中运行时显示通知" },
+                { "Quick menu", "快捷菜单" },
+                { "Menu", "菜单" },
+                { "PiPs", "画中画" },
+                { "Quick actions", "快捷操作" },
+                { "Quick settings", "快速设置" },
+                { "New PiP", "新建画中画" },
+                { "Auto PiP", "自动画中画" },
+                { "No PiPs are open.", "没有打开的画中画。" },
             };
         }
 
@@ -2295,6 +2311,14 @@ namespace PipStudio
                 { "Rate it", "Bewerten" },
                 { "Tell me it's still running", "Melden, dass es weiterläuft" },
                 { "A notification when you close this window and PiP Studio keeps running in the tray", "Eine Benachrichtigung, wenn Sie dieses Fenster schließen und PiP Studio im Infobereich weiterläuft" },
+                { "Quick menu", "Schnellmenü" },
+                { "Menu", "Menü" },
+                { "PiPs", "PiPs" },
+                { "Quick actions", "Schnellaktionen" },
+                { "Quick settings", "Schnelleinstellungen" },
+                { "New PiP", "Neues PiP" },
+                { "Auto PiP", "Auto-PiP" },
+                { "No PiPs are open.", "Keine PiPs geöffnet." },
             };
         }
 
@@ -3053,6 +3077,14 @@ namespace PipStudio
                 { "Rate it", "Valorar" },
                 { "Tell me it's still running", "Avisarme de que sigue abierto" },
                 { "A notification when you close this window and PiP Studio keeps running in the tray", "Una notificación al cerrar esta ventana cuando PiP Studio sigue en la bandeja" },
+                { "Quick menu", "Menú rápido" },
+                { "Menu", "Menú" },
+                { "PiPs", "PiP" },
+                { "Quick actions", "Acciones rápidas" },
+                { "Quick settings", "Ajustes rápidos" },
+                { "New PiP", "Nuevo PiP" },
+                { "Auto PiP", "PiP automático" },
+                { "No PiPs are open.", "No hay PiP abiertos." },
             };
         }
 
@@ -3811,6 +3843,14 @@ namespace PipStudio
                 { "Rate it", "Le noter" },
                 { "Tell me it's still running", "Me dire qu'il tourne encore" },
                 { "A notification when you close this window and PiP Studio keeps running in the tray", "Une notification quand vous fermez cette fenêtre et que PiP Studio continue dans la zone de notification" },
+                { "Quick menu", "Menu rapide" },
+                { "Menu", "Menu" },
+                { "PiPs", "PiP" },
+                { "Quick actions", "Actions rapides" },
+                { "Quick settings", "Paramètres rapides" },
+                { "New PiP", "Nouveau PiP" },
+                { "Auto PiP", "PiP automatique" },
+                { "No PiPs are open.", "Aucun PiP ouvert." },
             };
         }
 
@@ -4569,6 +4609,14 @@ namespace PipStudio
                 { "Rate it", "評価する" },
                 { "Tell me it's still running", "実行中であることを知らせる" },
                 { "A notification when you close this window and PiP Studio keeps running in the tray", "このウィンドウを閉じても PiP Studio がトレイで動き続けるときに通知" },
+                { "Quick menu", "クイック メニュー" },
+                { "Menu", "メニュー" },
+                { "PiPs", "PiP" },
+                { "Quick actions", "クイック アクション" },
+                { "Quick settings", "クイック設定" },
+                { "New PiP", "新しい PiP" },
+                { "Auto PiP", "自動 PiP" },
+                { "No PiPs are open.", "開いている PiP はありません。" },
             };
         }
 
@@ -5327,6 +5375,14 @@ namespace PipStudio
                 { "Rate it", "Avaliar" },
                 { "Tell me it's still running", "Avisar que continua em execução" },
                 { "A notification when you close this window and PiP Studio keeps running in the tray", "Uma notificação ao fechar esta janela quando o PiP Studio continua na bandeja" },
+                { "Quick menu", "Menu rápido" },
+                { "Menu", "Menu" },
+                { "PiPs", "PiPs" },
+                { "Quick actions", "Ações rápidas" },
+                { "Quick settings", "Configurações rápidas" },
+                { "New PiP", "Novo PiP" },
+                { "Auto PiP", "PiP automático" },
+                { "No PiPs are open.", "Nenhum PiP aberto." },
             };
         }
 
@@ -6085,6 +6141,14 @@ namespace PipStudio
                 { "Rate it", "Оценить" },
                 { "Tell me it's still running", "Сообщать, что программа работает" },
                 { "A notification when you close this window and PiP Studio keeps running in the tray", "Уведомление, когда вы закрываете это окно, а PiP Studio продолжает работать в трее" },
+                { "Quick menu", "Быстрое меню" },
+                { "Menu", "Меню" },
+                { "PiPs", "PiP" },
+                { "Quick actions", "Быстрые действия" },
+                { "Quick settings", "Быстрые настройки" },
+                { "New PiP", "Новый PiP" },
+                { "Auto PiP", "Авто-PiP" },
+                { "No PiPs are open.", "Нет открытых PiP." },
             };
         }
     }

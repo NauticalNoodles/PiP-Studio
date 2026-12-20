@@ -291,6 +291,7 @@ namespace PipStudio
 
             Actions = new[] {
                 new ActionDef("showapp", "Open PiP Studio", "App", "HK_ShowApp", 0, () => ShowMain(null)),
+                new ActionDef("quickmenu", "Quick menu", "Menu", "HK_QuickMenu", 0, QuickMenu.Toggle),
                 new ActionDef("newpip", "Choose a window to PiP", "Pick", "HK_NewPip", 0, () => ShowPicker(null)),
                 new ActionDef("pipactive", "PiP the active window", "PiP", "HK_PipActive", 0, PipActiveWindow),
                 new ActionDef("region", "PiP a region of the screen", "Region", "HK_ScreenRegion", 0, () => PipScreenRegion(null)),
@@ -885,6 +886,8 @@ namespace PipStudio
                 return;
             }
 
+            // the quick menu is open: the controller drives it (its own toggle button still closes it, below)
+            if (QuickMenu.IsOpen && !((PadMask["quickmenu"] & pressed) != 0 && PadMask["quickmenu"] != 0) && QuickMenu.HandlePad(b, pressed)) { holdKey = null; repKey = null; return; }
             // PiP Studio's own window is focused: the controller drives the window (controller-friendly mode)
             if (MainUI.HandlePad(b, pressed)) { holdKey = null; repKey = null; return; }
 
@@ -909,7 +912,7 @@ namespace PipStudio
             {
                 int mk = PadMask[a.Key];
                 if (mk == 0 || (b & mk) != mk || (pressed & mk) == 0) continue;
-                if (!PadOn && a.Key != "pad" && a.Key != "startpip") continue;   // controls off: only the on/off and start combos are heard
+                if (!PadOn && a.Key != "pad" && a.Key != "startpip" && a.Key != "quickmenu") continue;   // controls off: only the on/off and start combos (and the quick menu) are heard
                 // "start a PiP" and "controls on/off" can share a combo: with no PiP open it starts one, otherwise it toggles controls
                 bool noPip = !Pips.Any(x => !x.IsClosing) && !(S.ControlOtherPips && ExternalPip.Find() != IntPtr.Zero);   // another app's PiP counts
                 if (a.Key == "startpip" && !noPip) continue;
@@ -1310,8 +1313,10 @@ namespace PipStudio
             var items = menu.Items;
             Menus.Clear(items);
             var open = Menus.Item("Open PiP Studio", () => ShowMain(null), "HK_ShowApp");
+            var quick = Menus.Item("Quick menu", () => RunSoon(QuickMenu.Open, 150), "HK_QuickMenu");   // after the tray menu has closed
             open.Font = new Font(SystemFonts.MenuFont, FontStyle.Bold);
             items.Add(open);
+            items.Add(quick);
             if (Updater.CanInstall) items.Add(Menus.Item("Update to version " + Updater.Latest.ToString(3) + "…", () => ShowMain("settings")));
             foreach (var mh in ExternalPip.Minimized())                  // other apps' PiPs minimized from their title bar (some have no taskbar button)
             {

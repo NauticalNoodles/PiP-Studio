@@ -699,6 +699,7 @@ namespace PipStudio
         public string HK_Pad = "3,71";           // Ctrl+Alt+G  (controller controls on/off)
         public string HK_StartPip = "3,73";      // Ctrl+Alt+I  (start a PiP on Auto when none is open)
         public string HK_ShowApp = "3,65";       // Ctrl+Alt+A  (open PiP Studio)
+        public string HK_QuickMenu = "3,81";     // Ctrl+Alt+Q  (the quick menu)
 
         public static string Dir { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "PiPStudio"); } }
         static string FilePath { get { return Path.Combine(Dir, "settings.ini"); } }

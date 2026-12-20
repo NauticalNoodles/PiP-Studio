@@ -1,5 +1,9 @@
 # PiP Studio changelog
 
+## 1.0.8
+
+- **Quick menu** (Ctrl+Alt+Q, the tray menu, or a controller button you set): slides in from the right over whatever you're doing, with your PiPs and their main controls, quick actions, your layouts and a few quick settings
+
 ## 1.0.7
 
 - Fixed: other apps' picture-in-picture windows could stop snapping
