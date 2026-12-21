@@ -323,7 +323,7 @@ namespace PipStudio
 
         static Button Block(object content, string tag, Action click, string name)
         {
-            var b = new Button { Content = content, Template = BlockTemplate(), FocusVisualStyle = null, Tag = tag, Cursor = Cursors.Hand };
+            var b = new Button { Style = new Style(typeof(Button)), Content = content, Template = BlockTemplate(), FocusVisualStyle = null, Tag = tag, Cursor = Cursors.Hand, HorizontalAlignment = HorizontalAlignment.Stretch, Padding = new Thickness(0) };   // a style of its own: not the app-wide button look
             b.SetResourceReference(Control.BackgroundProperty, "Tile");
             AutomationName(b, name);
             b.Click += (o, e) => { try { click(); } catch (Exception ex) { App.ReportError(ex); } };
@@ -405,6 +405,9 @@ namespace PipStudio
         }
 
         static void AutomationName(DependencyObject d, string name) { System.Windows.Automation.AutomationProperties.SetName(d, L.T(name)); }
+
+        /// <summary>For the screenshots: the bottom of the menu.</summary>
+        public static void ScrollToEnd() { if (sv != null) sv.ScrollToEnd(); }
 
         /// <summary>For the screenshots: the open menu as a picture.</summary>
         public static void SaveShot(string path)
