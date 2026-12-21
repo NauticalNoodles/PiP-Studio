@@ -122,7 +122,7 @@ namespace PipStudio
                 Log("glyphs: drawn for xbox, ps and switch");
             });
             // the quick menu, with the PiPs open
-            steps.Add(() => { QuickMenu.Open(); Log("quick menu: open=" + QuickMenu.IsOpen); });
+            steps.Add(() => { if (App.I.Pips.Count > 0) App.I.Pips[0].SetOpacity(0.7); QuickMenu.Open(); Log("quick menu: open=" + QuickMenu.IsOpen); });
             steps.Add(() => { QuickMenu.SaveShot(Path.Combine(dir, "share-quickmenu.png")); QuickMenu.ScrollToEnd(); });
             steps.Add(() => { QuickMenu.SaveShot(Path.Combine(dir, "share-quickmenu-end.png")); QuickMenu.Close(); });
             steps.Add(() => { S.ThemeMode = 3; SwitchLanguage(); Navigate("appearance", false); });   // OLED (rebuilt, so the theme list shows it)

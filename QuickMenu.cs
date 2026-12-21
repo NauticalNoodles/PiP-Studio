@@ -380,11 +380,54 @@ namespace PipStudio
             return b;
         }
 
+        /// <summary>The quick menu's own slider: a thick bar filled with the accent colour up to a round knob that stays
+        /// inside the bar's ends (Windows 11's look, drawn bigger).</summary>
+        static ControlTemplate sliderTpl;
+        static ControlTemplate SliderTemplate()
+        {
+            if (sliderTpl != null) return sliderTpl;
+            sliderTpl = (ControlTemplate)System.Windows.Markup.XamlReader.Parse(
+@"<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' TargetType='Slider'>
+  <Grid Height='28' Background='Transparent'>
+    <Border Height='6' CornerRadius='3' VerticalAlignment='Center' Background='{DynamicResource TrackBrush}' Opacity='0.45'/>
+    <Track x:Name='PART_Track'>
+      <Track.DecreaseRepeatButton>
+        <RepeatButton Focusable='False' IsTabStop='False' Command='{x:Static Slider.DecreaseLarge}'>
+          <RepeatButton.Template><ControlTemplate TargetType='RepeatButton'><Grid Background='Transparent'><Border Height='6' CornerRadius='3,0,0,3' VerticalAlignment='Center' Background='{DynamicResource Accent}'/></Grid></ControlTemplate></RepeatButton.Template>
+        </RepeatButton>
+      </Track.DecreaseRepeatButton>
+      <Track.IncreaseRepeatButton>
+        <RepeatButton Focusable='False' IsTabStop='False' Command='{x:Static Slider.IncreaseLarge}'>
+          <RepeatButton.Template><ControlTemplate TargetType='RepeatButton'><Grid Background='Transparent'/></ControlTemplate></RepeatButton.Template>
+        </RepeatButton>
+      </Track.IncreaseRepeatButton>
+      <Track.Thumb>
+        <Thumb Focusable='False'>
+          <Thumb.Template>
+            <ControlTemplate TargetType='Thumb'>
+              <Grid Width='22' Height='22'>
+                <Ellipse Fill='{DynamicResource PaneOverlay}' Stroke='{DynamicResource CardBorder}' StrokeThickness='1'/>
+                <Ellipse x:Name='dot' Width='12' Height='12' Fill='{DynamicResource Accent}'/>
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property='IsMouseOver' Value='True'><Setter TargetName='dot' Property='Width' Value='14'/><Setter TargetName='dot' Property='Height' Value='14'/></Trigger>
+                <Trigger Property='IsDragging' Value='True'><Setter TargetName='dot' Property='Width' Value='10'/><Setter TargetName='dot' Property='Height' Value='10'/></Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Thumb.Template>
+        </Thumb>
+      </Track.Thumb>
+    </Track>
+  </Grid>
+</ControlTemplate>");
+            return sliderTpl;
+        }
+
         /// <summary>A slider with its name and value above it; the whole block lights up while the slider has focus
         /// (left / right on the D-pad then change it).</summary>
         static FrameworkElement SliderRow(string glyph, string label, double min, double max, double value, Action<double> set, string tag)
         {
-            var s = new Slider { Minimum = min, Maximum = max, Value = Math.Max(min, Math.Min(max, value)), SmallChange = 5, LargeChange = 10, IsMoveToPointEnabled = true, FocusVisualStyle = null, Tag = tag, Margin = new Thickness(0, 2, 0, 0) };
+            var s = new Slider { Style = new Style(typeof(Slider)), Template = SliderTemplate(), Minimum = min, Maximum = max, Value = Math.Max(min, Math.Min(max, value)), SmallChange = 5, LargeChange = 10, IsMoveToPointEnabled = true, FocusVisualStyle = null, Tag = tag, Margin = new Thickness(0, 4, 0, 0), Cursor = Cursors.Hand };
             AutomationName(s, label);
             var top = new DockPanel();
             var v = Fluent.Label((int)Math.Round(s.Value) + "%", 13, "Sub", false);
