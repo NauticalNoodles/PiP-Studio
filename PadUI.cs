@@ -209,7 +209,7 @@ namespace PipStudio
 
         /// <summary>Controller buttons as they look on this controller: round face buttons in their own colours (Xbox's
         /// green A, PlayStation's blue ✕...), pills for bumpers, triggers and Options, plain text between them.</summary>
-        static StackPanel GlyphRow(List<Pad.Glyph> glyphs, double size)
+        internal static StackPanel GlyphRow(List<Pad.Glyph> glyphs, double size)
         {
             var row = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
             foreach (var gl in glyphs)
