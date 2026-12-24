@@ -228,6 +228,25 @@ namespace PipStudio
         [PreserveSig] int GetMute([MarshalAs(UnmanagedType.Bool)] out bool mute);
     }
 
+    /// <summary>The output device's own volume (the one in the taskbar's volume flyout).</summary>
+    [ComImport, Guid("5CDF2C82-841E-4546-9722-0CF74078229A"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface IAudioEndpointVolume
+    {
+        [PreserveSig] int RegisterControlChangeNotify(IntPtr a);
+        [PreserveSig] int UnregisterControlChangeNotify(IntPtr a);
+        [PreserveSig] int GetChannelCount(out uint n);
+        [PreserveSig] int SetMasterVolumeLevel(float db, ref Guid ctx);
+        [PreserveSig] int SetMasterVolumeLevelScalar(float level, ref Guid ctx);
+        [PreserveSig] int GetMasterVolumeLevel(out float db);
+        [PreserveSig] int GetMasterVolumeLevelScalar(out float level);
+        [PreserveSig] int SetChannelVolumeLevel(uint ch, float db, ref Guid ctx);
+        [PreserveSig] int SetChannelVolumeLevelScalar(uint ch, float level, ref Guid ctx);
+        [PreserveSig] int GetChannelVolumeLevel(uint ch, out float db);
+        [PreserveSig] int GetChannelVolumeLevelScalar(uint ch, out float level);
+        [PreserveSig] int SetMute([MarshalAs(UnmanagedType.Bool)] bool mute, ref Guid ctx);
+        [PreserveSig] int GetMute([MarshalAs(UnmanagedType.Bool)] out bool mute);
+    }
+
     /// <summary>How loud an audio session is right now (the meter Windows' volume mixer shows).</summary>
     [ComImport, Guid("C02216F6-8C67-4B5B-9D00-D008E73E0064"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     interface IAudioMeterInformation
@@ -284,6 +303,45 @@ namespace PipStudio
         {
             Guid g = Guid.Empty;
             foreach (var v in Sessions(processName)) { try { v.SetMute(mute, ref g); } catch { } }
+        }
+
+        static IAudioEndpointVolume Endpoint()
+        {
+            try
+            {
+                var en = (IMMDeviceEnumerator)new MMDeviceEnumeratorCo();
+                IMMDevice dev;
+                if (en.GetDefaultAudioEndpoint(0, 1, out dev) != 0 || dev == null) return null;
+                Guid iid = typeof(IAudioEndpointVolume).GUID;
+                object o;
+                if (dev.Activate(ref iid, 23, IntPtr.Zero, out o) != 0) return null;
+                return o as IAudioEndpointVolume;
+            }
+            catch { return null; }
+        }
+
+        /// <summary>Windows' own volume (0-1), or null with no output device.</summary>
+        public static float? GetSystemVolume()
+        {
+            var e = Endpoint();
+            float f;
+            try { if (e != null && e.GetMasterVolumeLevelScalar(out f) == 0) return f; } catch { }
+            return null;
+        }
+
+        public static void SetSystemVolume(float level)
+        {
+            var e = Endpoint();
+            if (e == null) return;
+            Guid g = Guid.Empty;
+            level = Math.Max(0f, Math.Min(1f, level));
+            try
+            {
+                e.SetMasterVolumeLevelScalar(level, ref g);
+                bool m;
+                if (level > 0 && e.GetMute(out m) == 0 && m) e.SetMute(false, ref g);   // turning it up unmutes, like the flyout
+            }
+            catch { }
         }
 
         /// <summary>How loud the program is right now (its loudest audio session), or null when it has none playing.</summary>

@@ -128,6 +128,9 @@ namespace PipStudio
             win.PreviewKeyDown += (o, e) => { if (e.Key == Key.Escape) { Close(); e.Handled = true; } };
             win.Deactivated += (o, e) => { if (!closing) win.Dispatcher.BeginInvoke(new Action(() => { if (!win.IsActive) Close(); }), DispatcherPriority.Background); };   // clicked somewhere else
             App.I.StateChanged += () => { if (IsOpen) win.Dispatcher.BeginInvoke(new Action(Refill), DispatcherPriority.Background); };
+            var watch = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) };
+            watch.Tick += (o, e) => { if (IsOpen) Refill(); };
+            win.IsVisibleChanged += (o, e) => { if (win.IsVisible) watch.Start(); else watch.Stop(); };
         }
 
         static StackPanel hints;
@@ -141,11 +144,14 @@ namespace PipStudio
         {
             var app = App.I;
             var sb = new System.Text.StringBuilder();
-            foreach (var p in app.Pips.Where(x => !x.IsClosing)) sb.Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(p)).Append(p.DisplayName).Append(p.St.Kind).Append('|');
-            if (App.S.ControlOtherPips) foreach (var h in ExternalPip.FindAll()) sb.Append(h.ToInt64()).Append('|');
+            foreach (var p in app.Pips.Where(x => !x.IsClosing)) sb.Append(System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(p)).Append(p.DisplayName).Append(p.St.Kind).Append(HasSound(p.St.ProcessName)).Append('|');
+            if (App.S.ControlOtherPips) foreach (var h in ExternalPip.FindAll()) sb.Append(h.ToInt64()).Append(HasSound(U.ProcessName(h))).Append('|');
+            sb.Append(Audio.GetSystemVolume() != null);
             sb.Append(app.HiddenAll).Append(app.PadOn).Append(app.PadConnected).Append(app.PadKind).Append(Layouts.All.Count);
             return sb.ToString();
         }
+
+        static bool HasSound(string proc) { return !string.IsNullOrEmpty(proc) && Audio.GetVolume(proc) != null; }
 
         static void Refill()
         {
@@ -199,6 +205,15 @@ namespace PipStudio
             }
 
             Section("Quick settings");
+            var sys = Audio.GetSystemVolume();
+            if (sys != null)
+            {
+                var sv2 = SliderRow("\uE767", "System volume", 0, 100, sys.Value * 100, v => Audio.SetSystemVolume((float)(v / 100.0)), "set:sysvol");
+                sv2.SetResourceReference(Border.BackgroundProperty, "Tile");
+                sv2.Tag = "tile";
+                sv2.Margin = new Thickness(0, 0, 0, 6);
+                body.Children.Add(sv2);
+            }
             body.Children.Add(Toggle("\uE7FC", "Controller controls", "set:pad", () => app.PadOn, v => app.SetPadOn(v)));
             body.Children.Add(Toggle("\uE8B3", "Snap after moving", "set:snap", () => App.S.SnapToCorners, v => { App.S.SnapToCorners = v; app.SettingsChanged(); }));
             body.Children.Add(Toggle("\uE769", "Hide while paused", "set:paused", () => App.S.HideWhenPaused, v => { App.S.HideWhenPaused = v; app.SettingsChanged(); }));
@@ -262,11 +277,7 @@ namespace PipStudio
             grid.Children.Add(PipButton("\uE711", "Close", () => { p.CloseAnimated(); }, id + ":close"));
             sp.Children.Add(grid);
             sp.Children.Add(SliderRow("\uE793", "Opacity", 20, 100, p.St.Opacity * 100, v => p.SetOpacity(v / 100.0), id + ":op"));
-            if (window && !string.IsNullOrEmpty(p.St.ProcessName))
-            {
-                var vol = Audio.GetVolume(p.St.ProcessName);
-                if (vol != null) sp.Children.Add(SliderRow("\uE767", "Volume", 0, 100, vol.Value * 100, v => p.SetVolume((float)(v / 100.0)), id + ":vol"));
-            }
+            if (window) sp.Children.Add(VolumeRow(p.St.ProcessName, v => p.SetVolume(v), id + ":vol"));
         }
 
         static void ExtCard(IntPtr h)
@@ -284,6 +295,8 @@ namespace PipStudio
             grid.Children.Add(PipButton("\uE711", "Close", () => ExternalPip.Handle("close", h), id + ":close"));
             sp.Children.Add(grid);
             sp.Children.Add(SliderRow("\uE793", "Opacity", 20, 100, ExternalPip.OpacityOf(h) * 100, v => ExternalPip.SetOpacityPercent(h, (int)Math.Round(v)), id + ":op"));
+            string proc = U.ProcessName(h);
+            sp.Children.Add(VolumeRow(proc, v => Audio.SetVolume(proc, v), id + ":vol"));
         }
 
         static FrameworkElement CardTitle(string glyph, string text)
@@ -424,14 +437,24 @@ namespace PipStudio
             return sliderTpl;
         }
 
+        /// <summary>The app's volume in Windows' mixer. Until the app has made a sound Windows has no volume for it yet, so the
+        /// slider waits, greyed out, and wakes up by itself once it does.</summary>
+        static FrameworkElement VolumeRow(string proc, Action<float> set, string tag)
+        {
+            var vol = string.IsNullOrEmpty(proc) ? null : Audio.GetVolume(proc);
+            var row = SliderRow("\uE767", "Volume", 0, 100, (vol ?? 1f) * 100, v => set((float)(v / 100.0)), tag, vol == null ? "No sound yet" : null);
+            return row;
+        }
+
         /// <summary>A slider with its name and value above it; the whole block lights up while the slider has focus
         /// (left / right on the D-pad then change it).</summary>
-        static FrameworkElement SliderRow(string glyph, string label, double min, double max, double value, Action<double> set, string tag)
+        static Border SliderRow(string glyph, string label, double min, double max, double value, Action<double> set, string tag, string disabledNote = null)
         {
             var s = new Slider { Style = new Style(typeof(Slider)), Template = SliderTemplate(), Minimum = min, Maximum = max, Value = Math.Max(min, Math.Min(max, value)), SmallChange = 5, LargeChange = 10, IsMoveToPointEnabled = true, FocusVisualStyle = null, Tag = tag, Margin = new Thickness(0, 4, 0, 0), Cursor = Cursors.Hand };
             AutomationName(s, label);
             var top = new DockPanel();
-            var v = Fluent.Label((int)Math.Round(s.Value) + "%", 13, "Sub", false);
+            var v = Fluent.Label(disabledNote ?? (int)Math.Round(s.Value) + "%", 13, "Sub", false);
+            if (disabledNote != null) { s.IsEnabled = false; s.Opacity = 0.4; }
             DockPanel.SetDock(v, Dock.Right);
             top.Children.Add(v);
             var g = Fluent.Glyph(glyph, 14, "Sub");
@@ -444,7 +467,11 @@ namespace PipStudio
             sp.Children.Add(s);
             var ring = new Border { CornerRadius = new CornerRadius(8), BorderThickness = new Thickness(2), Padding = new Thickness(12, 8, 12, 6), Margin = new Thickness(0, 4, 0, 2), Child = sp, BorderBrush = Brushes.Transparent, Background = Brushes.Transparent };
             s.GotKeyboardFocus += (o, e) => { ring.SetResourceReference(Border.BorderBrushProperty, "Accent"); ring.SetResourceReference(Border.BackgroundProperty, "Hover"); };
-            s.LostKeyboardFocus += (o, e) => { ring.BorderBrush = Brushes.Transparent; ring.Background = Brushes.Transparent; };
+            s.LostKeyboardFocus += (o, e) =>
+            {
+                ring.BorderBrush = Brushes.Transparent;
+                if (ring.Tag as string == "tile") ring.SetResourceReference(Border.BackgroundProperty, "Tile"); else ring.Background = Brushes.Transparent;
+            };
             return ring;
         }
 
