@@ -277,7 +277,7 @@ namespace PipStudio
             grid.Children.Add(PipButton("\uE711", "Close", () => { p.CloseAnimated(); }, id + ":close"));
             sp.Children.Add(grid);
             sp.Children.Add(SliderRow("\uE793", "Opacity", 20, 100, p.St.Opacity * 100, v => p.SetOpacity(v / 100.0), id + ":op"));
-            if (window) sp.Children.Add(VolumeRow(p.St.ProcessName, v => p.SetVolume(v), id + ":vol"));
+            if (window) AddVolumeRow(sp, p.St.ProcessName, v => p.SetVolume(v), id + ":vol");
         }
 
         static void ExtCard(IntPtr h)
@@ -296,7 +296,7 @@ namespace PipStudio
             sp.Children.Add(grid);
             sp.Children.Add(SliderRow("\uE793", "Opacity", 20, 100, ExternalPip.OpacityOf(h) * 100, v => ExternalPip.SetOpacityPercent(h, (int)Math.Round(v)), id + ":op"));
             string proc = U.ProcessName(h);
-            sp.Children.Add(VolumeRow(proc, v => Audio.SetVolume(proc, v), id + ":vol"));
+            AddVolumeRow(sp, proc, v => Audio.SetVolume(proc, v), id + ":vol");
         }
 
         static FrameworkElement CardTitle(string glyph, string text)
@@ -437,24 +437,22 @@ namespace PipStudio
             return sliderTpl;
         }
 
-        /// <summary>The app's volume in Windows' mixer. Until the app has made a sound Windows has no volume for it yet, so the
-        /// slider waits, greyed out, and wakes up by itself once it does.</summary>
-        static FrameworkElement VolumeRow(string proc, Action<float> set, string tag)
+        /// <summary>The app's volume in Windows' mixer, or nothing until the app has played a sound (Windows has no volume for
+        /// it before then). The menu checks again every moment while it's open, so the slider appears once it does.</summary>
+        static void AddVolumeRow(Panel to, string proc, Action<float> set, string tag)
         {
             var vol = string.IsNullOrEmpty(proc) ? null : Audio.GetVolume(proc);
-            var row = SliderRow("\uE767", "Volume", 0, 100, (vol ?? 1f) * 100, v => set((float)(v / 100.0)), tag, vol == null ? "No sound yet" : null);
-            return row;
+            if (vol != null) to.Children.Add(SliderRow("\uE767", "Volume", 0, 100, vol.Value * 100, v => set((float)(v / 100.0)), tag));
         }
 
         /// <summary>A slider with its name and value above it; the whole block lights up while the slider has focus
         /// (left / right on the D-pad then change it).</summary>
-        static Border SliderRow(string glyph, string label, double min, double max, double value, Action<double> set, string tag, string disabledNote = null)
+        static Border SliderRow(string glyph, string label, double min, double max, double value, Action<double> set, string tag)
         {
             var s = new Slider { Style = new Style(typeof(Slider)), Template = SliderTemplate(), Minimum = min, Maximum = max, Value = Math.Max(min, Math.Min(max, value)), SmallChange = 5, LargeChange = 10, IsMoveToPointEnabled = true, FocusVisualStyle = null, Tag = tag, Margin = new Thickness(0, 4, 0, 0), Cursor = Cursors.Hand };
             AutomationName(s, label);
             var top = new DockPanel();
-            var v = Fluent.Label(disabledNote ?? (int)Math.Round(s.Value) + "%", 13, "Sub", false);
-            if (disabledNote != null) { s.IsEnabled = false; s.Opacity = 0.4; }
+            var v = Fluent.Label((int)Math.Round(s.Value) + "%", 13, "Sub", false);
             DockPanel.SetDock(v, Dock.Right);
             top.Children.Add(v);
             var g = Fluent.Glyph(glyph, 14, "Sub");

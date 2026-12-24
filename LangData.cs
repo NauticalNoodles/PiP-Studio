@@ -791,7 +791,6 @@ namespace PipStudio
                 { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "تعود عند الضغط على تشغيل. تعمل مع المتصفحات ومشغلات الوسائط والتطبيقات التي تظهر في عناصر التحكم بالوسائط في Windows." },
                 { "Hide while paused", "إخفاء عند الإيقاف المؤقت" },
                 { "System volume", "مستوى صوت النظام" },
-                { "No sound yet", "لا يوجد صوت بعد" },
             };
         }
 
@@ -1562,7 +1561,6 @@ namespace PipStudio
                 { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "按下播放后会重新显示。适用于浏览器、媒体播放器以及显示在 Windows 媒体控件中的应用。" },
                 { "Hide while paused", "暂停时隐藏" },
                 { "System volume", "系统音量" },
-                { "No sound yet", "尚无声音" },
             };
         }
 
@@ -2333,7 +2331,6 @@ namespace PipStudio
                 { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "Erscheint wieder, sobald du auf Wiedergabe drückst. Funktioniert mit Browsern, Mediaplayern und Apps, die in den Windows-Mediensteuerelementen erscheinen." },
                 { "Hide while paused", "Bei Pause ausblenden" },
                 { "System volume", "Systemlautstärke" },
-                { "No sound yet", "Noch kein Ton" },
             };
         }
 
@@ -3104,7 +3101,6 @@ namespace PipStudio
                 { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "Vuelve cuando pulsas reproducir. Funciona con navegadores, reproductores y apps que aparecen en los controles multimedia de Windows." },
                 { "Hide while paused", "Ocultar en pausa" },
                 { "System volume", "Volumen del sistema" },
-                { "No sound yet", "Aún sin sonido" },
             };
         }
 
@@ -3875,7 +3871,6 @@ namespace PipStudio
                 { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "Il revient quand vous relancez la lecture. Fonctionne avec les navigateurs, les lecteurs et les apps présentes dans les contrôles multimédias de Windows." },
                 { "Hide while paused", "Masquer en pause" },
                 { "System volume", "Volume du système" },
-                { "No sound yet", "Pas encore de son" },
             };
         }
 
@@ -4646,7 +4641,6 @@ namespace PipStudio
                 { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "再生すると再び表示されます。ブラウザー、メディア プレーヤー、Windows のメディア コントロールに表示されるアプリで動作します。" },
                 { "Hide while paused", "一時停止中は隠す" },
                 { "System volume", "システムの音量" },
-                { "No sound yet", "まだ音声なし" },
             };
         }
 
@@ -5417,7 +5411,6 @@ namespace PipStudio
                 { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "Volta quando você aperta play. Funciona com navegadores, players e apps que aparecem nos controles de mídia do Windows." },
                 { "Hide while paused", "Ocultar quando pausado" },
                 { "System volume", "Volume do sistema" },
-                { "No sound yet", "Ainda sem som" },
             };
         }
 
@@ -6188,7 +6181,6 @@ namespace PipStudio
                 { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "Появляется снова, когда вы нажимаете воспроизведение. Работает с браузерами, плеерами и приложениями, которые видны в медиаэлементах Windows." },
                 { "Hide while paused", "Скрывать на паузе" },
                 { "System volume", "Громкость системы" },
-                { "No sound yet", "Пока нет звука" },
             };
         }
     }
