@@ -757,3 +757,6 @@ Quick settings	Быстрые настройки
 New PiP	Новый PiP
 Auto PiP	Авто-PiP
 No PiPs are open.	Нет открытых PiP.
+Hide a PiP while its video is paused	Скрывать PiP, пока видео на паузе
+It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.	Появляется снова, когда вы нажимаете воспроизведение. Работает с браузерами, плеерами и приложениями, которые видны в медиаэлементах Windows.
+Hide while paused	Скрывать на паузе

@@ -1442,6 +1442,18 @@ namespace PipStudio
             if (moving) UpdateDropPreview();
         }
 
+        DateTime pausedSince = DateTime.MaxValue;
+
+        /// <summary>"Hide a PiP while its video is paused": its app has said it's paused (or gone quiet) for a moment, so a
+        /// quick pause or a skip doesn't make it blink. Playing again shows it at once.</summary>
+        bool PausedLongEnough(DateTime now)
+        {
+            if (!App.S.HideWhenPaused || St.Kind != SourceKind.Window || string.IsNullOrEmpty(St.ProcessName)) { pausedSince = DateTime.MaxValue; return false; }
+            if (Media.Of(St.ProcessName) != Media.State.Paused) { pausedSince = DateTime.MaxValue; return false; }
+            if (pausedSince == DateTime.MaxValue) pausedSince = now;
+            return (now - pausedSince).TotalMilliseconds > 1200;
+        }
+
         // ------------------------------------------------------------------ timers
         void UiTick()
         {
@@ -1476,6 +1488,7 @@ namespace PipStudio
             else if (menuOpen) visTarget = 1;
             else if (App.S.HideWhenSourceActive && srcActive && !parked) visTarget = 0;
             else if (App.S.HideInFullscreen && App.I.FullscreenOn(this)) visTarget = 0;
+            else if (PausedLongEnough(now) && !moving && !hovering) visTarget = 0;
 
             double hoverTarget = 1;
             if (hovering && !moving && !menuOpen)

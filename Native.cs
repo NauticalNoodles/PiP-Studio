@@ -286,6 +286,20 @@ namespace PipStudio
             foreach (var v in Sessions(processName)) { try { v.SetMute(mute, ref g); } catch { } }
         }
 
+        /// <summary>How loud the program is right now (its loudest audio session), or null when it has none playing.</summary>
+        public static float? Peak(string processName)
+        {
+            float? best = null;
+            foreach (var v in Sessions(processName))
+            {
+                var meter = v as IAudioMeterInformation;
+                float p;
+                if (meter == null) continue;
+                try { if (meter.GetPeakValue(out p) == 0) best = Math.Max(best ?? 0f, p); } catch { }
+            }
+            return best;
+        }
+
         public static float? GetVolume(string processName)
         {
             var s = Sessions(processName);

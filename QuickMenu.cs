@@ -201,6 +201,7 @@ namespace PipStudio
             Section("Quick settings");
             body.Children.Add(Toggle("\uE7FC", "Controller controls", "set:pad", () => app.PadOn, v => app.SetPadOn(v)));
             body.Children.Add(Toggle("\uE8B3", "Snap after moving", "set:snap", () => App.S.SnapToCorners, v => { App.S.SnapToCorners = v; app.SettingsChanged(); }));
+            body.Children.Add(Toggle("\uE769", "Hide while paused", "set:paused", () => App.S.HideWhenPaused, v => { App.S.HideWhenPaused = v; app.SettingsChanged(); }));
             body.Children.Add(Toggle("\uE740", "Hide over full-screen apps", "set:fs", () => App.S.HideInFullscreen, v => { App.S.HideInFullscreen = v; app.SettingsChanged(); }));
 
             Section("");

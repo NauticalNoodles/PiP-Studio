@@ -101,6 +101,7 @@ namespace PipStudio
 
             Section(be, "Smart hiding");
             Card(be, "", "Hide a PiP while its window is in front", "It would only repeat what's already on screen", Switch(() => S.HideWhenSourceActive, v => S.HideWhenSourceActive = v), "auto hide active focused duplicate");
+            Card(be, "", "Hide a PiP while its video is paused", "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", Switch(() => S.HideWhenPaused, v => S.HideWhenPaused = v), "pause paused stopped playing media video music");
             Card(be, "", "Hide PiPs while a fullscreen app is on the same display", "Borderless games still show PiPs unless this is on", Switch(() => S.HideInFullscreen, v => S.HideInFullscreen = v), "game fullscreen presentation");
 
             Section(be, "Sources");

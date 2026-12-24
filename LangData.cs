@@ -787,6 +787,9 @@ namespace PipStudio
                 { "New PiP", "PiP جديدة" },
                 { "Auto PiP", "PiP تلقائية" },
                 { "No PiPs are open.", "لا توجد نوافذ PiP مفتوحة." },
+                { "Hide a PiP while its video is paused", "إخفاء نافذة PiP أثناء إيقاف الفيديو مؤقتًا" },
+                { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "تعود عند الضغط على تشغيل. تعمل مع المتصفحات ومشغلات الوسائط والتطبيقات التي تظهر في عناصر التحكم بالوسائط في Windows." },
+                { "Hide while paused", "إخفاء عند الإيقاف المؤقت" },
             };
         }
 
@@ -1553,6 +1556,9 @@ namespace PipStudio
                 { "New PiP", "新建画中画" },
                 { "Auto PiP", "自动画中画" },
                 { "No PiPs are open.", "没有打开的画中画。" },
+                { "Hide a PiP while its video is paused", "视频暂停时隐藏 PiP" },
+                { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "按下播放后会重新显示。适用于浏览器、媒体播放器以及显示在 Windows 媒体控件中的应用。" },
+                { "Hide while paused", "暂停时隐藏" },
             };
         }
 
@@ -2319,6 +2325,9 @@ namespace PipStudio
                 { "New PiP", "Neues PiP" },
                 { "Auto PiP", "Auto-PiP" },
                 { "No PiPs are open.", "Keine PiPs geöffnet." },
+                { "Hide a PiP while its video is paused", "PiP ausblenden, während das Video pausiert ist" },
+                { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "Erscheint wieder, sobald du auf Wiedergabe drückst. Funktioniert mit Browsern, Mediaplayern und Apps, die in den Windows-Mediensteuerelementen erscheinen." },
+                { "Hide while paused", "Bei Pause ausblenden" },
             };
         }
 
@@ -3085,6 +3094,9 @@ namespace PipStudio
                 { "New PiP", "Nuevo PiP" },
                 { "Auto PiP", "PiP automático" },
                 { "No PiPs are open.", "No hay PiP abiertos." },
+                { "Hide a PiP while its video is paused", "Ocultar un PiP mientras su video está en pausa" },
+                { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "Vuelve cuando pulsas reproducir. Funciona con navegadores, reproductores y apps que aparecen en los controles multimedia de Windows." },
+                { "Hide while paused", "Ocultar en pausa" },
             };
         }
 
@@ -3851,6 +3863,9 @@ namespace PipStudio
                 { "New PiP", "Nouveau PiP" },
                 { "Auto PiP", "PiP automatique" },
                 { "No PiPs are open.", "Aucun PiP ouvert." },
+                { "Hide a PiP while its video is paused", "Masquer un PiP quand sa vidéo est en pause" },
+                { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "Il revient quand vous relancez la lecture. Fonctionne avec les navigateurs, les lecteurs et les apps présentes dans les contrôles multimédias de Windows." },
+                { "Hide while paused", "Masquer en pause" },
             };
         }
 
@@ -4617,6 +4632,9 @@ namespace PipStudio
                 { "New PiP", "新しい PiP" },
                 { "Auto PiP", "自動 PiP" },
                 { "No PiPs are open.", "開いている PiP はありません。" },
+                { "Hide a PiP while its video is paused", "動画の一時停止中は PiP を隠す" },
+                { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "再生すると再び表示されます。ブラウザー、メディア プレーヤー、Windows のメディア コントロールに表示されるアプリで動作します。" },
+                { "Hide while paused", "一時停止中は隠す" },
             };
         }
 
@@ -5383,6 +5401,9 @@ namespace PipStudio
                 { "New PiP", "Novo PiP" },
                 { "Auto PiP", "PiP automático" },
                 { "No PiPs are open.", "Nenhum PiP aberto." },
+                { "Hide a PiP while its video is paused", "Ocultar um PiP enquanto o vídeo estiver pausado" },
+                { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "Volta quando você aperta play. Funciona com navegadores, players e apps que aparecem nos controles de mídia do Windows." },
+                { "Hide while paused", "Ocultar quando pausado" },
             };
         }
 
@@ -6149,6 +6170,9 @@ namespace PipStudio
                 { "New PiP", "Новый PiP" },
                 { "Auto PiP", "Авто-PiP" },
                 { "No PiPs are open.", "Нет открытых PiP." },
+                { "Hide a PiP while its video is paused", "Скрывать PiP, пока видео на паузе" },
+                { "It comes back when you press play. Works with browsers, media players and apps that show in Windows' media controls.", "Появляется снова, когда вы нажимаете воспроизведение. Работает с браузерами, плеерами и приложениями, которые видны в медиаэлементах Windows." },
+                { "Hide while paused", "Скрывать на паузе" },
             };
         }
     }

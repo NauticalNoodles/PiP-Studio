@@ -642,6 +642,7 @@ namespace PipStudio
         public int ClickThroughHoverPercent = 15;
         public bool HideWhenSourceActive = true;
         public bool HideInFullscreen = false;
+        public bool HideWhenPaused = false;         // hide a window PiP while the app it shows is paused (media controls, or its sound)
         public bool MiddleClickCloses = true;
         public bool AutoReattach = true;
         public bool KeepAliveMinimized = false;

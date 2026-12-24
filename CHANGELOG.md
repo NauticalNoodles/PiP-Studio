@@ -3,6 +3,7 @@
 ## 1.0.8
 
 - **Quick menu** (Ctrl+Alt+Q, the tray menu, or a controller button you set): slides in from the right over whatever you're doing, with your PiPs and their main controls, quick actions, your layouts and a few quick settings
+- **Hide while paused** (Settings > Behavior, off by default): a PiP hides while its video is paused and comes back when you press play
 
 ## 1.0.7
 
